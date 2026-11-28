@@ -1,5 +1,5 @@
-# Parlons Français v0.1
-Aplicación web/PWA de francés inicial para hispanohablantes: 8 lecciones, 52 frases, ejercicios de comprensión, escritura, conversación y progreso local.
+# Parlons Français v0.3
+Aplicación web/PWA de francés inicial para hispanohablantes: 28 lecciones, 300 palabras y frases, 8 conversaciones, 12 fichas de gramática, ejercicios de comprensión, escritura, conversación y progreso local.
 
 ## Publicación
 En Settings > Pages, selecciona Deploy from a branch, main, /(root) y Save. GitHub Pages debe estar disponible en el plan del repositorio; para GitHub Free personal se necesita un repositorio público. El icono vectorial SVG sustituye los PNG del paquete descargable.
