@@ -1,4 +1,4 @@
-# Parlons Français v0.4
+# Parlons Français v0.5
 Aplicación web/PWA de francés inicial para hispanohablantes: 48 lecciones, 500 palabras y frases, 8 conversaciones, 12 fichas de gramática, 5 escenarios de conversación guiada, 26 letras, 20 verbos en presente, dictado y construcción de frases, ejercicios de comprensión, escritura, conversación y progreso local.
 
 ## Publicación
@@ -9,3 +9,6 @@ No requiere compilación, claves API ni dependencias externas. La síntesis util
 
 ## Conversación guiada
 La pestaña Conversar utiliza reconocimiento de voz francés o texto escrito y compara respuestas previstas. El interlocutor reproduce preguntas y avanza al reconocer una respuesta. No es un chatbot generativo ni una evaluación fonética. El reconocimiento puede requerir conexión y permiso de micrófono; el progreso existente conserva su clave local.
+
+## Profesor IA (v0.5)
+Interfaz y backend preparados, servicio aún deshabilitado. Ver [instrucciones de activación privada](backend/README.md). No hay claves privadas en el código nuevo. Las 500 entradas y conversación guiada siguen disponibles sin API.
