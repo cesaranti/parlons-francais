@@ -12,3 +12,6 @@ La pestaña Conversar utiliza reconocimiento de voz francés o texto escrito y c
 
 ## Profesor IA (v0.5)
 Interfaz y backend preparados, servicio aún deshabilitado. Ver [instrucciones de activación privada](backend/README.md). No hay claves privadas en el código nuevo. Las 500 entradas y conversación guiada siguen disponibles sin API.
+
+## v0.6 — Camille
+La interfaz integra cinco estados del avatar en Conversar y Profesor IA, con animación visual durante reproducción y reconocimiento. Para incorporar los retratos WebP, subir la carpeta `camille/` al directorio raíz del repositorio: `idle.webp`, `speaking.webp`, `listening.webp`, `thinking.webp`, `success.webp`. Hasta entonces se muestra una bandera francesa de respaldo. No hay sincronización labial precisa; las imágenes cambian según eventos del navegador. El profesor IA requiere aún activar su backend.
