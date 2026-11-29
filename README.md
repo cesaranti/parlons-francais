@@ -15,3 +15,6 @@ Interfaz y backend preparados, servicio aún deshabilitado. Ver [instrucciones d
 
 ## v0.6 — Camille
 La interfaz integra cinco estados del avatar en Conversar y Profesor IA, con animación visual durante reproducción y reconocimiento. Para incorporar los retratos WebP, subir la carpeta `camille/` al directorio raíz del repositorio: `idle.webp`, `speaking.webp`, `listening.webp`, `thinking.webp`, `success.webp`. Hasta entonces se muestra una bandera francesa de respaldo. No hay sincronización labial precisa; las imágenes cambian según eventos del navegador. El profesor IA requiere aún activar su backend.
+
+### v0.6.1
+Movimiento continuo de retrato, parpadeo y movimiento de labios aproximados mediante Canvas (no sincronización por fonemas); aviso si faltan archivos de imagen. Requiere subir los cinco WebP en `camille/`. Respeta preferencia de movimiento reducido. Verificado código y generación de HTML; pendiente prueba visual en navegador con las imágenes.
