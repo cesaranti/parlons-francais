@@ -24,3 +24,6 @@ Los cinco retratos WebP están en la raíz del repositorio. Se corrigieron las r
 
 ### v0.6.3
 Se elimina el lienzo que tapaba las expresiones; cada estado utiliza su propio retrato y una animación CSS diferenciada. El botón Probar 5 animaciones permite recorrer todos los estados sin micrófono ni IA. Las expresiones son retratos animados, no una animación facial articulada ni lip-sync. Se conserva la preferencia de movimiento reducido del sistema.
+
+### v0.7
+Camille ocupa la columna lateral en las pantallas de estudio y conversación. Cinco poses transparentes de cuerpo completo y un bucle WebP de seis fotogramas de habla, con encuadre más cercano al hablar. Subir los seis archivos `camille-v7-*.webp` directamente a la raíz del repositorio. Si faltan, se muestran los retratos anteriores. La animación sigue los eventos de voz, pero no sincroniza fonemas; los demás estados usan movimiento CSS. Los archivos nuevos se guardan en caché al cargarlos.
