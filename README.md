@@ -33,3 +33,6 @@ Portada más compacta, cinco etapas temáticas que agrupan las 48 lecciones sin 
 
 ### v0.9 — Academia oscura
 Rediseño visual inspirado en la referencia seleccionada: navegación lateral con iconos, fondo azul noche, tarjetas de progreso y aula virtual con Camille protagonista sobre el diálogo. Zona de micrófono centrada y adaptación móvil. Se conservan todos los módulos, 500 entradas y 48 lecciones. Se usan los retratos y WebP animado existentes; sin nuevas imágenes ni activación de API. Pruebas de generación HTML para 11 pantallas y sintaxis realizadas; pendiente verificación visual e interactiva en navegador.
+
+### v1.0 — Motivación y progreso
+XP por nuevas frases (5), aciertos (10) y respuestas de diálogo aceptadas (15), con límites diarios para los puntos de práctica repetible. Desafío diario de 3 frases nuevas exploradas, 5 aciertos y 1 respuesta de diálogo (+30 XP una vez por día). Racha de actividad local, nivel de experiencia cada 200 XP, 12 logros y actividad de siete días. Los XP comienzan en cero desde v1.0; se conservan los registros anteriores y los logros que pueden deducirse de ellos. No equivalen a una certificación lingüística. Pruebas simuladas de las 11 pantallas, migración local y bonus diario; pendiente prueba interactiva del navegador. Profesor IA aún sin activar.
