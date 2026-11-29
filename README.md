@@ -30,3 +30,6 @@ Camille ocupa la columna lateral en las pantallas de estudio y conversación. Ci
 
 ### v0.8 — Ruta de aprendizaje
 Portada más compacta, cinco etapas temáticas que agrupan las 48 lecciones sin modificar identificadores, meta local de diez actividades por día, reanudación de lecciones pendientes, ejercicios centrados en contenido explorado y repaso de errores. Camille reacciona a respuestas y ejercicios orales; se precargan los seis recursos nuevos. Los resultados reconocidos por texto no equivalen a evaluación fonética; el progreso mide exploración, no certificación A1. El Profesor IA permanece pendiente de activación. Pruebas de sintaxis, contenido, HTML y conteo diario realizadas; falta prueba interactiva del navegador.
+
+### v0.9 — Academia oscura
+Rediseño visual inspirado en la referencia seleccionada: navegación lateral con iconos, fondo azul noche, tarjetas de progreso y aula virtual con Camille protagonista sobre el diálogo. Zona de micrófono centrada y adaptación móvil. Se conservan todos los módulos, 500 entradas y 48 lecciones. Se usan los retratos y WebP animado existentes; sin nuevas imágenes ni activación de API. Pruebas de generación HTML para 11 pantallas y sintaxis realizadas; pendiente verificación visual e interactiva en navegador.
