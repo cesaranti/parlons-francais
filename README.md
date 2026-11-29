@@ -21,3 +21,6 @@ Movimiento continuo de retrato, parpadeo y movimiento de labios aproximados medi
 
 ### v0.6.2
 Los cinco retratos WebP están en la raíz del repositorio. Se corrigieron las rutas y la caché; no es necesario moverlos ni volver a subirlos.
+
+### v0.6.3
+Se elimina el lienzo que tapaba las expresiones; cada estado utiliza su propio retrato y una animación CSS diferenciada. El botón Probar 5 animaciones permite recorrer todos los estados sin micrófono ni IA. Las expresiones son retratos animados, no una animación facial articulada ni lip-sync. Se conserva la preferencia de movimiento reducido del sistema.
