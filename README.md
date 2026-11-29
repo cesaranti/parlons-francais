@@ -27,3 +27,6 @@ Se elimina el lienzo que tapaba las expresiones; cada estado utiliza su propio r
 
 ### v0.7
 Camille ocupa la columna lateral en las pantallas de estudio y conversación. Cinco poses transparentes de cuerpo completo y un bucle WebP de seis fotogramas de habla, con encuadre más cercano al hablar. Subir los seis archivos `camille-v7-*.webp` directamente a la raíz del repositorio. Si faltan, se muestran los retratos anteriores. La animación sigue los eventos de voz, pero no sincroniza fonemas; los demás estados usan movimiento CSS. Los archivos nuevos se guardan en caché al cargarlos.
+
+### v0.8 — Ruta de aprendizaje
+Portada más compacta, cinco etapas temáticas que agrupan las 48 lecciones sin modificar identificadores, meta local de diez actividades por día, reanudación de lecciones pendientes, ejercicios centrados en contenido explorado y repaso de errores. Camille reacciona a respuestas y ejercicios orales; se precargan los seis recursos nuevos. Los resultados reconocidos por texto no equivalen a evaluación fonética; el progreso mide exploración, no certificación A1. El Profesor IA permanece pendiente de activación. Pruebas de sintaxis, contenido, HTML y conteo diario realizadas; falta prueba interactiva del navegador.
