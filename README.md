@@ -18,3 +18,6 @@ La interfaz integra cinco estados del avatar en Conversar y Profesor IA, con ani
 
 ### v0.6.1
 Movimiento continuo de retrato, parpadeo y movimiento de labios aproximados mediante Canvas (no sincronización por fonemas); aviso si faltan archivos de imagen. Requiere subir los cinco WebP en `camille/`. Respeta preferencia de movimiento reducido. Verificado código y generación de HTML; pendiente prueba visual en navegador con las imágenes.
+
+### v0.6.2
+Los cinco retratos WebP están en la raíz del repositorio. Se corrigieron las rutas y la caché; no es necesario moverlos ni volver a subirlos.
