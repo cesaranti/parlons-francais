@@ -48,3 +48,9 @@ Se reutilizan seis fotogramas de habla transparentes mediante ImageDecoder y Can
 
 ### v1.4 — Articulación independiente
 Siete estados visuales aproximados de boca derivados de los fotogramas existentes mediante remuestreo y máscara suave. Gestos corporales más espaciados, parpadeo, respiración simulada, transiciones de boca, grupos ortográficos franceses, pausas según puntuación y ajuste de tempo a los eventos de palabra. Indicador de articulación en laboratorio. No son visemas exactos ni análisis fonético: F/V usa apertura estrecha aproximada, y las reglas de letras no resuelven todas las excepciones francesas. Se conserva el respaldo WebP, el movimiento reducido, las 500 entradas y el progreso. Se inspeccionó el recurso original, se comprobó visualmente un prototipo de los recortes y se ejecutaron pruebas simuladas de 13 pantallas, pausas, grupos de letras, tempo y deformación. Falta validar el resultado final interactivo en navegador real.
+
+### v1.4.2 — Natural speech restored
+Camille vuelve al WebP original sin deformación facial; seguimiento textual aproximado conservado, panel lateral en conversación y laboratorio.
+
+### v1.5 — Repaso inteligente
+Agenda local de repaso espaciado con intervalos de 1, 3, 7, 14, 30 y 60 días. Las frases conocidas y errores anteriores se incorporan a la cola inicial; nuevas frases exploradas se programan al día siguiente. Aciertos en fecha de repaso avanzan una etapa; errores reinician el intervalo y quedan pendientes hoy. Aciertos repetidos antes de la fecha no aceleran la etapa. Sesiones de hasta 10 frases y agenda de siete días; ejercicios y juegos alimentan la memoria. Se conserva la animación natural de Camille v1.4.2, 500 entradas y el progreso local. No implica certificación de dominio ni IA externa. Pruebas simuladas de migración, duplicación, errores y navegación; falta prueba interactiva en navegador.
