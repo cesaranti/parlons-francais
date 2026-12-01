@@ -54,3 +54,7 @@ Camille vuelve al WebP original sin deformación facial; seguimiento textual apr
 
 ### v1.5 — Repaso inteligente
 Agenda local de repaso espaciado con intervalos de 1, 3, 7, 14, 30 y 60 días. Las frases conocidas y errores anteriores se incorporan a la cola inicial; nuevas frases exploradas se programan al día siguiente. Aciertos en fecha de repaso avanzan una etapa; errores reinician el intervalo y quedan pendientes hoy. Aciertos repetidos antes de la fecha no aceleran la etapa. Sesiones de hasta 10 frases y agenda de siete días; ejercicios y juegos alimentan la memoria. Se conserva la animación natural de Camille v1.4.2, 500 entradas y el progreso local. No implica certificación de dominio ni IA externa. Pruebas simuladas de migración, duplicación, errores y navegación; falta prueba interactiva en navegador.
+
+
+### v1.6 — Respaldo portátil
+Desde Mi progreso se puede descargar un JSON y restaurarlo en otro dispositivo. Incluye frases, lecciones, ejercicios, errores, actividad, XP, rachas, desafíos y agenda de repaso. El formato tiene versión, validación de identificadores, fechas y contadores; la restauración requiere confirmación y reemplaza, no combina, el progreso. No incluye credenciales ni historial del tutor. Se mantiene la clave local anterior. Pruebas de validación: conservación de XP y repaso, rechazo de seis archivos incompatibles. Pendiente prueba interactiva de descarga/restauración en navegador. No activa servicios externos.
