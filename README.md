@@ -74,3 +74,7 @@ Proveedor cambiado a Gemini 3.1 Flash-Lite. Se mantiene límite local de 30 cons
 
 ### v1.7.2 — Modulación de Camille
 Reproduce los seis fotogramas WebP originales con ImageDecoder, alternando poses de boca cerrada/abierta según unidades ortográficas aproximadas, pausas y eventos de palabra de SpeechSynthesis. Gestos originales ocasionales; no aplica deformación facial. Si no hay ImageDecoder, se conserva la animación WebP de respaldo. Respeta movimiento reducido. La respuesta de Gemini se renderiza antes de iniciar la voz; detención, nueva conversación y salida limpian la animación. Pruebas de sintaxis y selección de fotogramas simuladas; pendiente verificación real de decodificación, audio y sincronía en navegador. No modifica Gemini, datos ni progreso.
+
+
+### v1.7.3 — Animación más fluida
+Envolvente de apertura aproximada por unidades de texto, ataque y cierre progresivos, mezcla alfa de dos poses originales cercanas sin deformación, gestos espaciados por tiempo y reproducción de boca a frecuencia de refresco de pantalla (texto actualizado a menor frecuencia). Se conserva el fallback WebP y movimiento reducido. Pruebas matemáticas y sintaxis superadas; pendiente comprobación visual, especialmente posibles dobles contornos durante mezcla. No hay sincronía por audio ni visemas reales. Sin cambios en Gemini ni progreso.
