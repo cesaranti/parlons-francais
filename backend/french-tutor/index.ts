@@ -4,16 +4,24 @@ const cors = {"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers
 const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 const env=(name:string)=>Deno.env.get(name)||"";
 const keys=["fr","es","phonetic","correction","tip"];
+// Modern keys are a JSON object indexed by name. Never log key values.
+const defaultKey=(name:string):string=>{try{const k=JSON.parse(env(name)).default;return typeof k==="string"?k:""}catch{return ""}};
+const validInput=(body:any)=>body!==null&&typeof body==="object"&&
+ ["A1","A2","B1","B2","C1","C2"].includes(body.level)&&
+ ["Vida cotidiana","Viajes","Familia","Iglesia","Trabajo","Conversación libre"].includes(body.topic)&&
+ Array.isArray(body.messages)&&body.messages.length>=1&&body.messages.length<=11&&
+ body.messages.length%2===1&&body.messages.every((m:any,i:number)=>m&&m.role===(i%2===0?"user":"assistant")&&typeof m.text==="string"&&m.text.length<=1000&&!!m.text.trim());
+
 Deno.serve(async(req:Request)=>{
  if(req.headers.get("origin") && req.headers.get("origin")!==origin)return json({error:"Origen no permitido."},403);
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
  if(req.method!=="POST")return json({error:"Método no permitido."},405);
  try{
- const url=env("SUPABASE_URL"), pub=env("TUTOR_PUBLIC_KEY")||env("SUPABASE_ANON_KEY"), service=env("SUPABASE_SERVICE_ROLE_KEY"), api=env("OPENAI_API_KEY"), model=env("OPENAI_TUTOR_MODEL");
+ const url=env("SUPABASE_URL"), pub=env("TUTOR_PUBLIC_KEY")||defaultKey("SUPABASE_PUBLISHABLE_KEYS")||env("SUPABASE_ANON_KEY"), service=defaultKey("SUPABASE_SECRET_KEYS")||env("SUPABASE_SERVICE_ROLE_KEY"), api=env("OPENAI_API_KEY"), model=env("OPENAI_TUTOR_MODEL");
  const allow=env("TUTOR_ALLOWED_USER_IDS").split(",").map(x=>x.trim()).filter(Boolean);
- if(!url||!pub||!service||!api||!model||!allow.length)return json({error:"Tutor todavía no configurado."},503);
  const auth=req.headers.get("authorization")||"";
- if(!auth.startsWith("Bearer "))return json({error:"Inicia sesión."},401);
+ if(!/^Bearer [^\s]+$/i.test(auth))return json({error:"Inicia sesión."},401);
+ if(!url||!pub||!service||!api||!model||!allow.length)return json({error:"Tutor todavía no configurado."},503);
  const u=await fetch(url+"/auth/v1/user",{headers:{apikey:pub,Authorization:auth},signal:AbortSignal.timeout(8000)});
  if(!u.ok)return json({error:"Sesión inválida."},401);
  const user=await u.json();
@@ -21,11 +29,12 @@ Deno.serve(async(req:Request)=>{
  const reader=req.body?.getReader(); if(!reader)return json({error:"Solicitud vacía."},400);
  let bytes=0;const chunks:Uint8Array[]=[];
  while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.length;if(bytes>20000){await reader.cancel();return json({error:"Solicitud demasiado extensa."},413)}chunks.push(value)}
- const body=JSON.parse(await new Blob(chunks).text());
+ let body:any;
+ try{body=JSON.parse(await new Blob(chunks).text())}catch{return json({error:"JSON inválido."},400)}
+ if(!validInput(body))return json({error:"Entrada inválida."},400);
  const {level,topic,messages}=body;
- if(!["A1","A2","B1","B2","C1","C2"].includes(level)||!["Vida cotidiana","Viajes","Familia","Iglesia","Trabajo","Conversación libre"].includes(topic)||!Array.isArray(messages)||messages.length<1||messages.length>11||messages[messages.length-1].role!=="user"||messages.some(m=>!m||!["user","assistant"].includes(m.role)||typeof m.text!=="string"||m.text.length>1000||!m.text.trim()))return json({error:"Entrada inválida."},400);
  // Reserve one daily request atomically BEFORE calling the paid API. Fail closed.
- const limit=await fetch(url+"/rest/v1/rpc/reserve_tutor_turn",{method:"POST",headers:{apikey:service,Authorization:"Bearer "+service,"Content-Type":"application/json"},body:JSON.stringify({p_user:user.id}),signal:AbortSignal.timeout(8000)});
+ const limit=await fetch(url+"/rest/v1/rpc/reserve_tutor_turn",{method:"POST",headers:{apikey:service,...(service.startsWith("sb_secret_")?{}:{Authorization:"Bearer "+service}),"Content-Type":"application/json"},body:JSON.stringify({p_user:user.id}),signal:AbortSignal.timeout(8000)});
  if(!limit.ok)return json({error:"No se pudo verificar el límite de uso."},503);
  if(await limit.json()!==true)return json({error:"Límite diario de 30 consultas alcanzado."},429);
  const schema={type:"object",properties:Object.fromEntries(keys.map(k=>[k,{type:"string"}])),required:keys,additionalProperties:false};
@@ -37,7 +46,7 @@ Deno.serve(async(req:Request)=>{
  const output=data.output?.flatMap((o:any)=>o.type==="message"?o.content||[]:[]).find((c:any)=>c.type==="output_text")?.text;
  if(typeof output!=="string")return json({error:"No se obtuvo una respuesta del tutor."},502);
  const result=JSON.parse(output);
- if(!keys.every(k=>typeof result[k]==="string"&&result[k].length<=1000)||!result.fr.trim())return json({error:"Respuesta inválida."},502);
+ if(!result||typeof result!=="object"||!keys.every(k=>typeof result[k]==="string"&&result[k].length<=1000)||!result.fr.trim())return json({error:"Respuesta inválida."},502);
  return json(Object.fromEntries(keys.map(k=>[k,result[k]])));
  }catch{return json({error:"No se pudo completar la solicitud."},500)}
 });
