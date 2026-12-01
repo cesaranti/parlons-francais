@@ -62,3 +62,7 @@ Desde Mi progreso se puede descargar un JSON y restaurarlo en otro dispositivo. 
 
 ### v1.6.1 — Conversación guiada y comprensión auditiva
 Tres nuevos escenarios (hotel, supermercado e indicaciones), total ocho escenarios guiados. Modo escucha con texto y traducción ocultos hasta solicitar ayuda; el reconocimiento de micrófono rellena el campo y espera confirmación del alumno. Las respuestas previstas se cotejan por igualdad normalizada, evitando falsos positivos por similitud; una frase no prevista puede ser lingüísticamente válida. Se conserva el nombre libre en presentación con fórmulas básicas. Seis pruebas del comparador y sintaxis JS superadas; falta prueba interactiva de voz y navegador. No es IA generativa ni añade servicios de pago. Conserva el progreso de v1.6.
+
+
+### v1.7 — Preparación del tutor privado
+Backend actualizado para claves modernas y legacy de Supabase, validación de mensajes alternados, respuestas a JSON inválido y protección de cuota existente. Interfaz de tutor con controles de voz automática, detener voz y traducción. Sin proyecto dedicado, la IA sigue deshabilitada y la práctica guiada continúa disponible. Sin credenciales en GitHub. Pruebas simuladas del validador y sintaxis del frontend; despliegue y pruebas reales pendientes.
