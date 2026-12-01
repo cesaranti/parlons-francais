@@ -58,3 +58,7 @@ Agenda local de repaso espaciado con intervalos de 1, 3, 7, 14, 30 y 60 días. L
 
 ### v1.6 — Respaldo portátil
 Desde Mi progreso se puede descargar un JSON y restaurarlo en otro dispositivo. Incluye frases, lecciones, ejercicios, errores, actividad, XP, rachas, desafíos y agenda de repaso. El formato tiene versión, validación de identificadores, fechas y contadores; la restauración requiere confirmación y reemplaza, no combina, el progreso. No incluye credenciales ni historial del tutor. Se mantiene la clave local anterior. Pruebas de validación: conservación de XP y repaso, rechazo de seis archivos incompatibles. Pendiente prueba interactiva de descarga/restauración en navegador. No activa servicios externos.
+
+
+### v1.6.1 — Conversación guiada y comprensión auditiva
+Tres nuevos escenarios (hotel, supermercado e indicaciones), total ocho escenarios guiados. Modo escucha con texto y traducción ocultos hasta solicitar ayuda; el reconocimiento de micrófono rellena el campo y espera confirmación del alumno. Las respuestas previstas se cotejan por igualdad normalizada, evitando falsos positivos por similitud; una frase no prevista puede ser lingüísticamente válida. Se conserva el nombre libre en presentación con fórmulas básicas. Seis pruebas del comparador y sintaxis JS superadas; falta prueba interactiva de voz y navegador. No es IA generativa ni añade servicios de pago. Conserva el progreso de v1.6.
