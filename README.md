@@ -66,3 +66,7 @@ Tres nuevos escenarios (hotel, supermercado e indicaciones), total ocho escenari
 
 ### v1.7 — Preparación del tutor privado
 Backend actualizado para claves modernas y legacy de Supabase, validación de mensajes alternados, respuestas a JSON inválido y protección de cuota existente. Interfaz de tutor con controles de voz automática, detener voz y traducción. Sin proyecto dedicado, la IA sigue deshabilitada y la práctica guiada continúa disponible. Sin credenciales en GitHub. Pruebas simuladas del validador y sintaxis del frontend; despliegue y pruebas reales pendientes.
+
+
+### v1.7.1 — Gemini gratuito
+Proveedor cambiado a Gemini 3.1 Flash-Lite. Se mantiene límite local de 30 consultas por día y acceso privado; configuración pública del proyecto dedicado incorporada. La cuenta autorizada, secretos y prueba real aún pendientes. Sin fallback a modelos de pago. Google puede utilizar texto del nivel gratuito para mejorar sus productos. Mantener el proyecto Gemini sin facturación.
